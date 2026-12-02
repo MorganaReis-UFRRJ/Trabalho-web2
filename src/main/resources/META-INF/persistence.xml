@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.2"
+             xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd">
+
+    <!-- RESOURCE_LOCAL: a própria aplicação controla as transações (o Tomcat não é um servidor Java EE completo). -->
+    <persistence-unit name="sgha" transaction-type="RESOURCE_LOCAL">
+        <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+        <class>br.ufrrj.sgha.model.Discente</class>
+        <class>br.ufrrj.sgha.model.UsuarioAdministrativo</class>
+        <class>br.ufrrj.sgha.model.Mandato</class>
+        <class>br.ufrrj.sgha.model.Solicitacao</class>
+        <class>br.ufrrj.sgha.model.Parecer</class>
+        <class>br.ufrrj.sgha.model.HistoricoStatus</class>
+        <exclude-unlisted-classes>true</exclude-unlisted-classes>
+
+        <properties>
+            <!-- ===== AJUSTE AQUI conforme o MySQL da sua máquina (XAMPP: root e senha vazia) ===== -->
+            <property name="javax.persistence.jdbc.url"
+                      value="jdbc:mysql://localhost:3306/sgha?useSSL=false&amp;allowPublicKeyRetrieval=true&amp;serverTimezone=America/Sao_Paulo&amp;characterEncoding=UTF-8"/>
+            <property name="javax.persistence.jdbc.user" value="root"/>
+            <property name="javax.persistence.jdbc.password" value=""/>
+            <property name="javax.persistence.jdbc.driver" value="com.mysql.cj.jdbc.Driver"/>
+
+            <!--
+                update: na 1ª execução cria todas as tabelas a partir das anotações das entidades;
+                nas seguintes, só acrescenta o que mudou, sem apagar os dados.
+                (create-drop apagaria tudo a cada reinício.)
+            -->
+            <property name="hibernate.hbm2ddl.auto" value="update"/>
+
+            <!-- Mostra no console do Tomcat os SQLs gerados (útil para a apresentação). -->
+            <property name="hibernate.show_sql" value="true"/>
+            <property name="hibernate.format_sql" value="false"/>
+
+            <property name="hibernate.connection.pool_size" value="10"/>
+            <property name="hibernate.jdbc.time_zone" value="America/Sao_Paulo"/>
+        </properties>
+    </persistence-unit>
+</persistence>

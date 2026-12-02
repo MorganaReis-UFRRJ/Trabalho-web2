@@ -1,0 +1,47 @@
+// SGHA - Entregável 3
+// Projeto Gradle que gera o WAR para o Tomcat 9 (javax.servlet + JPA 2.2 / Hibernate 5.6).
+//   ./gradlew war            -> gera build/libs/sgha.war
+//   ./gradlew validarModelo  -> roda a simulação do modelo sem servidor e sem banco
+
+plugins {
+    id 'java'
+    id 'war'          // empacotamento WAR (src/main/webapp + classes + libs em WEB-INF/lib)
+    id 'eclipse-wtp'  // permite rodar pelo "Run on Server" do Eclipse
+}
+
+group = 'br.ufrrj.si'
+version = '3.0'
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 11   // roda em qualquer JDK 11 ou mais novo
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // Fornecida pelo próprio Tomcat em tempo de execução: compila com ela, mas NÃO vai para dentro do WAR.
+    providedCompile 'javax.servlet:javax.servlet-api:4.0.1'
+
+    // JSTL: o Tomcat não traz, então precisa ir dentro do WAR.
+    implementation 'javax.servlet:jstl:1.2'
+
+    // JPA 2.2 (javax.persistence) implementada pelo Hibernate 5.6, última linha compatível com Tomcat 9.
+    implementation 'org.hibernate:hibernate-core:5.6.15.Final'
+
+    // Driver JDBC (funciona com MySQL e com MariaDB/XAMPP).
+    implementation 'com.mysql:mysql-connector-j:8.4.0'
+}
+
+war {
+    archiveFileName = 'sgha.war'   // contexto da aplicação: http://localhost:8080/sgha/
+}
+
+tasks.register('validarModelo', JavaExec) {
+    group = 'sgha'
+    description = 'Executa a simulação do modelo (ValidacaoModelo) sem servidor e sem banco.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'br.ufrrj.sgha.simulacao.ValidacaoModelo'
+}

@@ -1,0 +1,9 @@
+<%-- Mostra e consome as mensagens guardadas na sessão pelos controllers (padrão "flash"). --%>
+<c:if test="${not empty sessionScope.mensagemSucesso}">
+    <div class="aviso sucesso"><c:out value="${sessionScope.mensagemSucesso}"/></div>
+    <c:remove var="mensagemSucesso" scope="session"/>
+</c:if>
+<c:if test="${not empty sessionScope.mensagemErro}">
+    <div class="aviso erro"><c:out value="${sessionScope.mensagemErro}"/></div>
+    <c:remove var="mensagemErro" scope="session"/>
+</c:if>

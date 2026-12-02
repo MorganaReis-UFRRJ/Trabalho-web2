@@ -1,0 +1,113 @@
+/* Folha de estilo própria do SGHA (sem frameworks externos: funciona offline). */
+:root {
+    --verde: #1f6f50;
+    --verde-claro: #e6f2ec;
+    --vinho: #8a1c2b;
+    --cinza: #5b6470;
+    --borda: #d8dde3;
+    --fundo: #f5f6f8;
+    --alerta: #fff4e0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    font-size: 15px;
+    color: #1d232b;
+    background: var(--fundo);
+}
+
+a { color: var(--verde); }
+
+.topo {
+    background: var(--verde);
+    color: #fff;
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.topo.gestao { background: #2b3440; }
+.topo h1 { font-size: 18px; margin: 0; letter-spacing: .5px; }
+.topo .usuario { font-size: 14px; }
+.topo a { color: #fff; margin-left: 16px; }
+
+main { max-width: 1150px; margin: 24px auto; padding: 0 20px; }
+
+h2 { font-size: 19px; margin: 28px 0 12px; }
+h3 { font-size: 16px; margin: 0 0 10px; }
+
+.bloco {
+    background: #fff;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+}
+
+.grade { display: grid; gap: 16px; }
+.grade.duas { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.grade.tres { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.indicador { border-left: 4px solid var(--verde); }
+.indicador .valor { font-size: 26px; font-weight: 700; }
+.indicador .legenda { color: var(--cinza); font-size: 13px; }
+
+label { display: block; font-weight: 600; margin: 12px 0 4px; font-size: 14px; }
+input[type=text], input[type=password], input[type=number], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--borda);
+    border-radius: 4px;
+    font: inherit;
+}
+textarea { min-height: 70px; }
+.dica { color: var(--cinza); font-size: 12px; margin-top: 3px; }
+
+.botao {
+    display: inline-block;
+    border: 1px solid var(--verde);
+    background: var(--verde);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    text-decoration: none;
+}
+.botao.secundario { background: #fff; color: var(--verde); }
+.botao.perigo { background: #fff; color: var(--vinho); border-color: var(--vinho); }
+.botao.pequeno { padding: 4px 9px; font-size: 13px; }
+.acoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.acoes form { margin: 0; }
+.rodape-form { margin-top: 16px; display: flex; gap: 8px; }
+
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { padding: 9px 10px; border-bottom: 1px solid var(--borda); text-align: left; vertical-align: top; font-size: 14px; }
+th { background: #eef1f4; font-size: 13px; text-transform: uppercase; letter-spacing: .3px; color: var(--cinza); }
+
+.etiqueta { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; background: #e9ecef; }
+.st-CRIADA { background: #e9ecef; }
+.st-ENVIADA, .st-RECURSO, .st-RECURSO_COLEGIADO { background: #fff0c2; }
+.st-AVALIADA, .st-AVALIADA_APOS_RECURSO { background: #dbe9ff; }
+.st-ACEITA, .st-CONCLUIDO { background: var(--verde-claro); color: var(--verde); }
+.st-CANCELADA { background: #f6dde0; color: var(--vinho); }
+
+.aviso { padding: 10px 14px; border-radius: 4px; margin-bottom: 16px; }
+.aviso.sucesso { background: var(--verde-claro); border: 1px solid #b7d9c8; }
+.aviso.erro { background: #fbe5e8; border: 1px solid #efb9c0; }
+.aviso.duplicidade { background: var(--alerta); border: 1px solid #f0c987; }
+
+.privado { border-left: 4px solid var(--vinho); background: #fdf6f7; }
+.muted { color: var(--cinza); }
+.linha-recurso { display: flex; gap: 6px; }
+.linha-recurso input { min-width: 180px; }
+
+.acesso { max-width: 900px; margin: 60px auto; }
+.acesso .cabecalho { text-align: center; margin-bottom: 28px; }
+.acesso .cabecalho h1 { font-size: 24px; margin: 0 0 6px; color: var(--verde); }
+.credenciais { font-size: 13px; color: var(--cinza); }
+.credenciais code { background: #eef1f4; padding: 1px 5px; border-radius: 3px; }
